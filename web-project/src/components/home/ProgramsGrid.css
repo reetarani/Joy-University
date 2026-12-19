@@ -1,0 +1,24 @@
+.programs__grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+
+.program-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); }
+.program-card__icon {
+  display: grid; place-items: center; width: 52px; height: 52px;
+  color: var(--color-primary); background: var(--color-primary-soft); border-radius: 50%;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+.program-card__title { font-size: var(--text-xl); line-height: 1.15; transition: color var(--transition-base); }
+.program-card__count { margin-top: auto; font-size: var(--text-sm); color: var(--color-text-muted); transition: color var(--transition-base); }
+.program-card__link { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: 600; text-decoration: none; transition: color var(--transition-base), gap var(--transition-base); }
+.program-card__link:hover { gap: var(--space-2); }
+
+/* Hover or keyboard focus floods the card with deep sea colour */
+.program-card.card--interactive:hover, .program-card.card--interactive:focus-within { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+.program-card.card--interactive:hover .program-card__title, .program-card.card--interactive:focus-within .program-card__title,
+.program-card.card--interactive:hover .program-card__link, .program-card.card--interactive:focus-within .program-card__link { color: var(--color-on-dark); }
+.program-card.card--interactive:hover .program-card__count, .program-card.card--interactive:focus-within .program-card__count { color: var(--color-on-dark-muted); }
+.program-card.card--interactive:hover .program-card__icon, .program-card.card--interactive:focus-within .program-card__icon { background: var(--color-accent); color: var(--color-ink); }
+
+/* Not open yet: outlined, quiet, no hover */
+.program-card--soon { background: transparent; border: 2px dashed #b4cccb; flex-direction: row; align-items: center; gap: var(--space-4); }
+.program-card--soon .program-card__icon { background: var(--color-bg); color: var(--color-text-muted); }
+.program-card--soon .program-card__title { font-size: var(--text-lg); }

@@ -19,8 +19,8 @@
   --color-danger: #b42318;
 
 /* Typography */
-  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --text-sm: 0.875rem;
   --text-base: 1rem;
