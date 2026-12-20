@@ -5,10 +5,12 @@ import AnnouncementBar from "./AnnouncementBar.jsx";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import ScrollToTop from "../common/ScrollToTop.jsx";
+import useScrollReveal from "../../hooks/useScrollReveal.js";
 
 export default function MainLayout() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useScrollReveal(pathname);
 
   return (
     <div className="app">

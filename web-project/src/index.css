@@ -71,7 +71,17 @@ a:hover { color: var(--color-primary-dark); }
 
 @media (min-width: 900px) { .section { padding-block: var(--space-9); } }
 
+/* ---------- Motion ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* Scroll reveal (see hooks/useScrollReveal.js): hidden until it scrolls into view, then slides up */
+.reveal { opacity: 0; }
+.reveal--in { opacity: 1; animation: reveal-up 700ms var(--ease) var(--reveal-delay, 0ms) backwards; }
+@keyframes reveal-up { from { opacity: 0; transform: translateY(24px); } }
+
+/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; }
 }

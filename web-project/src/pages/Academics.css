@@ -1,21 +1,25 @@
 /* ---------- Title band ---------- */
 .page-header {
   position: relative; isolation: isolate; overflow: hidden;
-  padding-block: var(--space-8) calc(var(--space-8) + 24px);
+  padding-block: var(--space-8);
   color: var(--color-on-dark); background: var(--color-ink);
 }
-.page-header h1 { color: var(--color-on-dark); font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.page-header::before {                          /* dot grid that drifts slowly and fades out to the left */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.26) 1.3px, transparent 1.5px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to left, #000 10%, transparent 75%);
+  mask-image: linear-gradient(to left, #000 10%, transparent 75%);
+  animation: grid-drift 50s linear infinite;
+}
+.page-header h1 { color: var(--color-on-dark); font-size: clamp(2.25rem, 5vw, 3.5rem); animation: rise 800ms var(--ease) 120ms backwards; }
 .page-header p { margin-top: var(--space-4); max-width: 56ch; font-size: var(--text-lg); color: var(--color-on-dark-muted); }
-.page-header .page-header__eyebrow { margin: 0 0 var(--space-3); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.14em; color: var(--color-accent); }
-.page-header::before {                          /* small sun */
-  content: ""; position: absolute; z-index: -1; bottom: 0; right: clamp(1rem, 10vw, 8rem);
-  width: clamp(100px, 16vw, 200px); aspect-ratio: 1; border-radius: 50%; background: var(--color-accent);
-  box-shadow: 0 0 0 clamp(10px, 1.6vw, 20px) rgba(242, 182, 50, 0.2);
+.page-header h1 + p { animation: rise 800ms var(--ease) 260ms backwards; }
+.page-header .page-header__eyebrow {
+  margin: 0 0 var(--space-3); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.14em; color: var(--color-accent);
+  animation: rise 800ms var(--ease) backwards;
 }
-.page-header::after {                           /* horizon */
-  content: ""; position: absolute; left: -6%; right: -6%; bottom: -1px; height: clamp(32px, 5vw, 64px);
-  background: var(--color-bg); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-}
+@keyframes grid-drift { to { background-position: 28px 28px; } }
 
 /* ---------- Sticky bar with the four groups ---------- */
 .group-nav {
