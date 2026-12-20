@@ -1,11 +1,11 @@
 /* Design tokens. Theme: sunrise over a lagoon. Deep sea teals, sea-glass tints, one sun-yellow accent. */
 :root {
 /* Brand Colors */
-  --color-primary: #0f6b78;
-  --color-primary-dark: #0a4f59;
+  --color-primary: #3282f2;
+  --color-primary-dark: #3282f2;
   --color-primary-soft: #dcefed;
   --color-ink: #0b2f38;
-  --color-accent: #f2b632;          
+  --color-accent: #3282f2;          
 
 /* UI Colors */
   --color-bg: #ffffff;
