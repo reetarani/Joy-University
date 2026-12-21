@@ -1,0 +1,20 @@
+/* Markup:
+<ol class="steps">
+  <li class="steps__item steps__item--complete|--current">
+    <span class="steps__marker">1</span><span class="steps__label">Personal</span>
+  </li> ... */
+.steps { display: flex; margin-bottom: var(--space-6); }
+.steps__item { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
+.steps__item:not(:last-child)::after { content: ""; position: absolute; top: 19px; left: calc(50% + 28px); right: calc(-50% + 28px); height: 2px; background: var(--color-border); }
+.steps__item--complete:not(:last-child)::after { background: var(--color-primary); }
+.steps__marker {
+  display: grid; place-items: center; width: 40px; height: 40px; font-weight: 600; color: var(--color-text-muted);
+  background: var(--color-bg); border: 2px solid var(--color-border); border-radius: 50%;
+  transition: background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+.steps__label { font-size: var(--text-sm); color: var(--color-text-muted); }
+.steps__item--current .steps__marker { color: var(--color-primary); border-color: var(--color-primary); box-shadow: 0 0 0 5px var(--color-primary-soft); }
+.steps__item--current .steps__label { color: var(--color-ink); font-weight: 600; }
+.steps__item--complete .steps__marker { color: var(--color-on-dark); background: var(--color-primary); border-color: var(--color-primary); }
+.steps__item--complete .steps__label { color: var(--color-ink); }
+@media (max-width: 520px) { .steps__item:not(.steps__item--current) .steps__label { display: none; } }
