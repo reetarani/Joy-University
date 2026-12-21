@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
-import { GraduationCap } from "lucide-react";
+import logo from "../../assets/images/logo1.webp";
+import logoWhite from "../../assets/images/logo2.webp";
 import { siteContent } from "../../data/siteContent.js";
 import "./Logo.css";
 
-// Swap the icon + text for <img src={logo} alt="Joy University" /> once you have the logo files.
+// Header uses the full-color logo; the footer (<Logo light />) uses the white version for the dark background.
 export default function Logo({ light }) {
   return (
     <Link to="/" className={`logo ${light ? "logo--light" : ""}`}>
-      <GraduationCap size={28} aria-hidden="true" />
-      <span>{siteContent.name}</span>
+      <img src={light ? logoWhite : logo} alt={siteContent.name} width="742" height="223" decoding="async" />
     </Link>
   );
 }
