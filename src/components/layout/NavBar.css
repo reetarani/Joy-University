@@ -1,0 +1,73 @@
+/* Markup:
+<nav class="navbar [navbar--open]">
+  <button class="navbar__toggle" aria-expanded="false">Menu</button>
+  <ul class="navbar__list">
+    <li class="navbar__item navbar__item--has-menu">
+      <a class="navbar__link">About US</a>
+      <ul class="navbar__dropdown"><li><a class="navbar__dropdown-link">...</a></li></ul>
+    </li>
+  </ul>
+</nav> */
+.navbar__toggle {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 0.55rem 1rem; background: none; font-weight: 600; color: var(--color-ink);
+  border: 1.5px solid var(--color-border); border-radius: var(--radius-pill);
+}
+.navbar__list {
+  display: none; position: absolute; left: 0; right: 0; top: 100%;
+  background: var(--color-bg); border-bottom: 1px solid var(--color-border); box-shadow: var(--shadow-md);
+  padding: var(--space-3) var(--container-pad) var(--space-5);
+  max-height: calc(100vh - var(--header-height)); overflow-y: auto;
+}
+.navbar--open .navbar__list { display: block; }
+.navbar__link { position: relative; display: block; padding: var(--space-3) 0; color: var(--color-ink); font-weight: 600; text-decoration: none; }
+.navbar__link:hover, .navbar__link[aria-current="page"] { color: var(--color-primary); }
+.navbar__sub-toggle { display: none; }                    /* mobile shows sub-pages inline, so no toggle needed */
+.navbar__dropdown { padding-left: var(--space-4); border-left: 2px solid var(--color-primary-soft); }
+.navbar__dropdown-link { display: block; padding: var(--space-2) 0; color: var(--color-text-muted); text-decoration: none; }
+.navbar__dropdown-link:hover, .navbar__dropdown-link[aria-current="page"] { color: var(--color-primary); }
+.navbar__item--portal { margin-top: var(--space-3); }
+
+@media (min-width: 1024px) {
+  .navbar__toggle { display: none; }
+  .navbar__list { display: flex; position: static; align-items: center; gap: var(--space-1); padding: 0; background: none; border: 0; box-shadow: none; max-height: none; overflow: visible; }
+  .navbar__item { position: relative; }
+  .navbar__item--has-menu { display: flex; align-items: center; }
+  .navbar__link { padding: var(--space-3) var(--space-3); font-size: var(--text-sm); }
+  .navbar__link::after {                     /* underline draws in on hover; the sun marks the current page */
+    content: ""; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 6px; height: 2px;
+    background: var(--color-primary); transform: scaleX(0); transform-origin: left;
+    transition: transform var(--transition-base);
+  }
+  .navbar__link:hover::after { transform: scaleX(1); }
+  .navbar__link[aria-current="page"]::after { transform: scaleX(1); height: 3px; background: var(--color-accent); border-radius: 2px; }
+
+  .navbar__sub-toggle {
+    display: grid; place-items: center; width: 28px; height: 28px; margin-left: -8px; padding: 0;
+    color: var(--color-ink); background: none; border: 0; border-radius: 50%;
+  }
+  .navbar__sub-toggle:hover { background: var(--color-primary-soft); }
+  .navbar__sub-toggle svg { transition: transform var(--transition-fast); }
+  .navbar__sub-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+  .navbar__dropdown {
+    display: none; position: absolute; top: 100%; left: 0; z-index: var(--z-dropdown);
+    min-width: 250px; padding: var(--space-2);
+    background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+  .navbar__item--open > .navbar__dropdown { display: block; animation: menu-in 200ms var(--ease); }
+  .navbar__dropdown-link { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-sm); }
+  .navbar__dropdown-link:hover { background: var(--color-primary-soft); }
+  .navbar__item--portal { margin: 0 0 0 var(--space-3); }
+
+  /* Collapsed (home page): the Menu button opens the same links as a single row */
+  .navbar--collapsed .navbar__toggle { display: inline-flex; }
+  .navbar--collapsed .navbar__list {
+    display: none; position: absolute; left: 0; right: 0; top: 100%; justify-content: center;
+    padding: var(--space-2) var(--container-pad);
+    background: var(--color-bg); border-bottom: 1px solid var(--color-border); box-shadow: var(--shadow-md);
+  }
+  .navbar--collapsed.navbar--open .navbar__list { display: flex; flex-wrap: wrap; animation: menu-in 200ms var(--ease); }
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }

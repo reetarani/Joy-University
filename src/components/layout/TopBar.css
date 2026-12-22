@@ -1,0 +1,7 @@
+.topbar { background: var(--color-ink); color: var(--color-on-dark-muted); font-size: var(--text-sm); }
+.topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: 44px; }
+.topbar__contact { display: flex; gap: var(--space-5); flex-wrap: wrap; }
+.topbar__contact a { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-on-dark-muted); text-decoration: none; }
+.topbar__contact a:hover { color: var(--color-on-dark); }
+.topbar .social a { width: 28px; height: 28px; }
+@media (max-width: 640px) { .topbar__social { display: none; } }

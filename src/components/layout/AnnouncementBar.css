@@ -1,0 +1,17 @@
+.announcement { background: var(--color-accent); color: var(--color-ink); text-align: center; font-size: var(--text-sm); font-weight: 600; padding: var(--space-2) var(--container-pad); }
+.announcement p { max-width: none; margin-inline: auto; color: white; }
+.announcement a { color: inherit; }
+
+/* One gentle flash per second. Pauses on hover so it can be read. */
+.announcement--flash { animation: announcement-flash 1s ease-in-out infinite; }
+.announcement--flash:hover { animation-play-state: paused; }
+@keyframes announcement-flash { 50% { background-color: #2f6bff; } }
+@media (prefers-reduced-motion: reduce) { .announcement--flash { animation: pulse 1s ease-in-out infinite; } }
+
+/* Announcement text scrolls from right to left. Pauses on hover. */
+@media (prefers-reduced-motion: no-preference) {
+  .announcement--flash { overflow: hidden; }
+  .announcement--flash p { display: inline-block; white-space: nowrap; padding-left: 100%; animation: announcement-scroll 15s linear infinite; }
+  .announcement--flash:hover p { animation-play-state: paused; }
+}
+@keyframes announcement-scroll { to { transform: translateX(-100%); } }
