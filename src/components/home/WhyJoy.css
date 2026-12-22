@@ -1,0 +1,18 @@
+.why { display: grid; gap: var(--space-7); align-items: center; }
+.why__text > * + * { margin-top: var(--space-4); }
+.why__text > h2 { max-width: 14ch; }
+.why__text p:first-of-type { color: var(--color-text); }
+.why__text .btn { margin-top: var(--space-5); }
+
+/* Arch-shaped frame: the sunrise shape again, with the sun's outline offset behind it */
+.why__media { position: relative; width: min(100%, 440px); justify-self: center; }
+.why__media::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  transform: translate(18px, 18px);
+  border: 2px solid var(--color-accent); border-radius: 999px 999px 0 0;
+}
+.why__media img {
+  position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 999px 999px var(--radius-md) var(--radius-md);
+}
+@media (min-width: 900px) { .why { grid-template-columns: 1.25fr 1fr; gap: var(--space-8); } }
