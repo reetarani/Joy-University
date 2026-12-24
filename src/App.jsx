@@ -4,10 +4,12 @@ import Home from "./pages/Home.jsx";
 import Academics from "./pages/Academics.jsx";
 import PlaceholderPage from "./pages/PlaceholderPage.jsx";
 import { pages } from "./data/navlinks.js";
+import Accreditation from "./pages/Accreditation.jsx";
 
 // Pages that are built. Every other menu page shows a placeholder until you add it here.
 const builtPages = {
   "/academics": <Academics />,
+  "/accreditation-statement": <Accreditation />,
 };
 
 export default function App() {

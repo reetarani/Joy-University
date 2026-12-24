@@ -1,0 +1,12 @@
+.accred__groups { display: grid; gap: var(--space-7); grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.accred__groups h2 { font-size: var(--text-xl); padding-bottom: var(--space-3); margin-bottom: var(--space-5); border-bottom: 3px solid var(--color-primary); }
+.accred__groups ul { display: grid; gap: var(--space-5); padding: 0; list-style: none; }
+.accred__groups li { display: grid; grid-template-columns: 56px 1fr; gap: var(--space-4); align-items: start; }
+.accred__mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--color-primary-soft); color: var(--color-ink); font-weight: 700; font-size: var(--text-sm); }
+.accred__groups h3 { font-size: var(--text-base); }
+.accred__groups li p { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--color-text-muted); }
+.accred__body { display: grid; gap: var(--space-5); }
+.accred__body > p { max-width: var(--measure); margin-inline: auto; }
+.accred__images { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); }
+.accred__images img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); }
+.accred__body > .accred__closing { font-family: var(--font-heading); font-size: var(--text-xl); text-align: center; }
