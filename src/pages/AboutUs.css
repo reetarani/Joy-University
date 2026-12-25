@@ -1,0 +1,13 @@
+.about-page__header { padding-block: var(--space-8); color: var(--color-on-dark); background: var(--color-ink); }
+.about-page__header h1 { color: var(--color-on-dark); font-size: clamp(2.25rem, 5vw, 3.5rem); animation: rise 800ms var(--ease) backwards; }
+.about-page__header p { margin-top: var(--space-4); max-width: 56ch; font-size: var(--text-lg); color: var(--color-on-dark-muted); }
+
+.about-page__text { display: grid; gap: var(--space-5); align-content: center; }
+.about-page__split { display: grid; gap: var(--space-7); align-items: center; }
+.about-page__split img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-lg); }
+.about-page__motto { font-family: var(--font-heading); font-size: var(--text-xl); color: var(--color-ink); }
+.about-page__statements { display: grid; gap: var(--space-5); }
+.about-page__points { display: grid; gap: var(--space-3); padding-left: 1.25rem; list-style: disc; line-height: var(--leading-relaxed); }
+.about-page__link { display: inline-block; margin-top: var(--space-4); font-weight: 600; }
+@media (min-width: 900px) { .about-page__split { grid-template-columns: 1fr 1fr; } }
+.about-page__card { padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }

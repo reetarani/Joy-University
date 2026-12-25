@@ -1,0 +1,8 @@
+/* Styles for the Courses page only. CSS is global, so start class names with "courses-page-". */
+.courses-page-number { display: block; font-family: var(--font-heading); font-size: var(--text-3xl); color: var(--color-text-muted); }
+.courses-page-eyebrow { margin-bottom: var(--space-2); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.12em; color: var(--color-primary); }
+.courses-page-grid { display: grid; gap: var(--space-4); margin-top: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.courses-page-grid > li { display: flex; }
+.courses-page-card { width: 100%; display: flex; flex-direction: column; gap: var(--space-3); }
+.courses-page-card h3 { font-size: var(--text-lg); line-height: 1.25; }
+.courses-page-marker { font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.08em; color: var(--color-primary); }

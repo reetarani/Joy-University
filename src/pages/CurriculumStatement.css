@@ -1,0 +1,8 @@
+/* Styles for the Curriculum Statement page only. CSS is global, so start class names with "curriculum-page-". */
+.curriculum-page-eyebrow { margin-bottom: var(--space-2); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.12em; color: var(--color-primary); }
+.curriculum-page-text { margin-top: var(--space-4); }
+.curriculum-page-grid { display: grid; gap: var(--space-4); margin-top: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.curriculum-page-grid > li { display: flex; }
+.curriculum-page-card { width: 100%; display: flex; flex-direction: column; gap: var(--space-3); }
+.curriculum-page-card h3 { font-size: var(--text-lg); line-height: 1.25; }
+.curriculum-page-marker { font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.08em; color: var(--color-primary); }

@@ -4,7 +4,7 @@ import { useLayoutEffect } from "react";
 // To animate another element, add its class here.
 const SELECTORS = [
   ".section__header", ".stats__item", ".why__text", ".why__media", ".discover__text", ".discover__media",
-  ".program-card", ".group__header", ".school-card", ".resource",
+  ".program-card", ".group__header", ".school-card", ".resource", 
   ".admission__lead", ".admission__form-title", ".admission__panel",
 ].join(",");
 

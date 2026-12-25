@@ -1,0 +1,12 @@
+.faculty-page__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }
+.faculty-page__grid li { display: flex; width: min(270px, 100%); }
+.faculty-page__card { width: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; }
+.faculty-page__card:hover { border-color: var(--color-primary); }
+.faculty-page__grid img, .faculty-page__dialog img { width: 140px; aspect-ratio: 1; border-radius: 50%; }
+.faculty-page__card h3 { font-size: var(--text-xl); line-height: 1.2; }
+.faculty-page__card button, .faculty-page__dialog button { margin-top: auto; padding: 0.45rem 1.25rem; font-weight: 600; color: var(--color-primary); background: transparent; border: 1.5px solid var(--color-primary); border-radius: var(--radius-pill); }
+.faculty-page__all { margin: var(--space-6) auto 0; text-align: center; }
+.faculty-page__dialog { margin: auto; width: min(420px, calc(100% - 2rem)); padding: var(--space-7) var(--space-6); text-align: center; border: 0; border-radius: var(--radius-lg); }
+.faculty-page__dialog img { margin-inline: auto; }
+.faculty-page__dialog p { margin-block: var(--space-3); }
+.faculty-page__dialog::backdrop { background: rgba(11, 47, 56, 0.6); }

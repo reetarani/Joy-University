@@ -27,7 +27,7 @@ export const comingSoon = [
 const HEALTH = "HEALTH SCIENCES";
 const ENGINEERING = "ENGINEERING";
 const HUMANITIES = "HUMANITIES";
-const school = (name, tag, links = {}) => ({ name, tag, curriculum: "#", faculty: "#", ...links });
+const school = (name, tag, links = {}) => ({ name, tag, curriculum: "#", faculty: `/teaching-faculty?school=${encodeURIComponent(name)}`, ...links });
 
 export const academicsIntro = {
   eyebrow: "ACADEMICS",
@@ -42,7 +42,7 @@ export const schoolGroups = [
     title: "Health Sciences",
     description: "Programs and academic disciplines focused on healthcare, medicine and allied health sciences.",
     schools: [
-      school("School of Medicine", HEALTH),
+      school("School of Medicine", HEALTH, { curriculum: "/curriculum-statement" }),
       school("School of Dentistry", HEALTH),
       school("School of Nursing", HEALTH),
       school("School of Pharmacy", HEALTH),
@@ -113,7 +113,7 @@ export const usefulResources = {
   title: "Useful Resources",
   items: [
     { title: "Current Students", text: "Resources and information for students", to: "#" },
-    { title: "Current Teaching Faculty", text: "Faculty information and resources", to: "#" },
+    { title: "Current Teaching Faculty", text: "Faculty information and resources", to: "/teaching-faculty" },
     { title: "Fee Structure", text: "View program fee information", to: "/fee-structure" },
     { title: "Partnership", text: "Explore university partnerships", to: "#" },
     { title: "Media", text: "Latest university news and media", to: "#" },

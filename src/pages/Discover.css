@@ -1,0 +1,10 @@
+.discover-page-eyebrow { margin-bottom: var(--space-2); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.12em; color: var(--color-primary); }
+.discover-page-text { margin-top: var(--space-4); }
+.discover-page-grid { display: grid; gap: var(--space-4); margin-top: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.discover-page-grid > li { display: flex; }
+.discover-page-card { width: 100%; display: flex; flex-direction: column; gap: var(--space-3); }
+.discover-page-card h3 { font-size: var(--text-lg); line-height: 1.25; }
+.discover-page-marker { font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.08em; color: var(--color-primary); }
+.discover-page-buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.discover-page-header .btn--primary { background: var(--color-bg); color: var(--color-ink); }
+.discover-page-header .btn--secondary { border-color: var(--color-on-dark); color: var(--color-on-dark); }
