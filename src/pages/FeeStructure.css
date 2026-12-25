@@ -1,0 +1,9 @@
+.fee-page-eyebrow { margin-bottom: var(--space-2); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.12em; color: var(--color-primary); }
+.fee-page-list { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-4) 0; }
+.fee-page-list li { padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); background: var(--color-bg); }
+.fee-page-grid { display: grid; align-items: start; gap: var(--space-5); margin-top: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+.fee-page-scroll { overflow-x: auto; margin-top: var(--space-3); background: var(--color-bg); }
+.fee-page-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.fee-page-table caption { padding: var(--space-3); text-align: left; font-weight: 600; }
+.fee-page-table th, .fee-page-table td { padding: var(--space-3); border: 1px solid var(--color-border); text-align: left; }
+.fee-page-table th { background: var(--color-ink); color: var(--color-bg); }

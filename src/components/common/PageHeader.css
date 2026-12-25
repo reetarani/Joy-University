@@ -1,0 +1,5 @@
+.title-band { padding-block: var(--space-8); background: var(--color-ink); }
+.title-band h1 { color: var(--color-on-dark); }
+.title-band p { margin-top: var(--space-4); color: var(--color-on-dark-muted); }
+.title-band .title-band__eyebrow { margin: 0 0 var(--space-3); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.14em; }
+.title-band .content__buttons a { color: var(--color-on-dark); border-color: var(--color-on-dark); }
