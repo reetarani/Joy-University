@@ -3,7 +3,7 @@ const numbered = (rows) => rows.map((r, i) => [String(i + 1).padStart(2, "0"), .
 export const discover = {
   tab: "Discover", eyebrow: "DISCOVER JOY UNIVERSITY", title: "Discover Your Academic Journey",
   intro: ["Explore Bachelor, Master and PhD programs available for international students."],
-  links: [["Explore Programs", "#programs"], ["View Fee Structure", "#fees"]],
+  links: [["Explore Programs", "#programs"], ["View Fee Structure", "/fee-structure"]],
   sections: [
     { eyebrow: "INTERNATIONAL STUDENTS", title: "Bachelor, Master & PhD Programs",
       text: ["Joy University offers academic programs across Medicine, Dentistry, Nursing, Pharmacy, Physical Therapy, Speech and Hearing, Occupational Therapy, Rehabilitation Medicine, Public Health, Computer Sciences, Engineering, Agriculture, Sciences, Humanities, Business, Law, Education, Journalism, Music, Fashion Design and Oceanography.",
@@ -11,7 +11,7 @@ export const discover = {
       cards: [["✓", "NVAO Accredited", "The prospectus identifies the institution as **NVAO ACCREDITED.**"]] },
     { eyebrow: "ACADEMIC SESSIONS", title: "Choose Your Intake", text: ["Programs are offered across three academic sessions."],
       cards: numbered(["Spring|January", "Summer|May", "Fall|September"]) },
-    { id: "programs", eyebrow: "ACADEMIC PROGRAMS", title: "Explore Our Schools",
+    { id: "programs", links: [["View Schools & Academics", "/academics"]], eyebrow: "ACADEMIC PROGRAMS", title: "Explore Our Schools",
       text: ["Discover academic opportunities across health sciences, technology, engineering, sciences, humanities and professional disciplines."],
       cards: numbered([
         "School of Medicine|MD, MBBS, MD-PhD, MS-PhD, Physician Assistant, MHA, Medical Laboratory and related programs.",
@@ -27,7 +27,7 @@ export const discover = {
         "Business Administration|BBA, BBA Honors, MBA and accelerated MBA programs.", "Journalism|AMM&J, BMM&J, MMM&J and accelerated programs.",
         "Music & Fine Art|Associate, Bachelor, Master and accelerated programs.", "Fashion Design|AFD, BFD, MFD and accelerated programs.",
         "Oceanography & Marine Life|Undergraduate, postgraduate and accelerated programs.", "Humanities|History, Geography, Political Science, Sociology and related academic disciplines."]) },
-    { id: "fees", eyebrow: "FEE STRUCTURE", title: "Bachelor & Master Programs",
+    { id: "fees", links: [["View Full Fee Structure", "/fee-structure"]], eyebrow: "FEE STRUCTURE", title: "Bachelor & Master Programs",
       text: ["Tuition information is provided in US dollars with the corresponding OTP amount in the prospectus."],
       cards: numbered([
         "Health Sciences|Medicine, Dentistry, Nursing, Pharmacy, Physical Therapy, Speech and Hearing, Occupational Therapy, Rehabilitation Medicine and Public Health.",
@@ -44,6 +44,6 @@ export const discover = {
       cards: [["30%", "First Year"], ["30%", "Second Year"], ["40%", "Third Year"]] },
     { eyebrow: "START YOUR JOURNEY", title: "Explore Your Academic Opportunities",
       text: ["Discover the programs, sessions, eligibility requirements and fee information available for international students."],
-      links: [["Explore Programs", "#programs"], ["Fee Structure", "#fees"]] },
+      links: [["Explore Programs", "#programs"], ["Fee Structure", "/fee-structure"]] },
   ],
 };

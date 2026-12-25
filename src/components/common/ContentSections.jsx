@@ -1,4 +1,5 @@
 import "./ContentSections.css";
+import { Link } from "react-router-dom"
 
 // Turns **words** into bold text
 const rich = (text) => text.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
@@ -7,7 +8,11 @@ export function Buttons({ links }) {
   if (!links) return null;
   return (
     <div className="content__buttons">
-      {links.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
+      {links.map(([label, href]) =>
+        href.startsWith("/")
+          ? <Link key={label} to={href}>{label}</Link>
+          : <a key={label} href={href}>{label}</a>
+      )}
     </div>
   );
 }
